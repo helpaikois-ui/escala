@@ -87,6 +87,7 @@ dialog{border:0;border-radius:18px;background:var(--card);color:var(--ink);width
 dialog::backdrop{background:rgb(40 0 20/.5)}
 [hidden]{display:none!important}
 body:has(#auth:not([hidden])) main>section,body:has(#auth:not([hidden])) nav{display:none}
+body:has(#auth:not([hidden])) :is(#hello,#today,#loja){display:none!important}
 .strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .dbtn{border:0;border-radius:12px;padding:6px 0;background:var(--card);color:var(--ink);font-size:12px;line-height:1.25;min-height:60px;box-shadow:0 1px 4px rgb(120 0 60/.08)}
 .dbtn b{display:block;font-size:18px}.dbtn small{display:block;font-size:11px;color:var(--mut)}
