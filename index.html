@@ -112,7 +112,7 @@ body:has(#auth:not([hidden])) main>section,body:has(#auth:not([hidden])) nav{dis
 <main class="wrap">
 <div class="alert" id="modeNote" hidden></div>
 <div id="auth"><div class="card" style="max-width:420px;margin:0 auto"><h2>Entrar na escala</h2>
-<form id="fA"><label>E-mail<input type="email" id="aEmail" required autocomplete="email"></label><label>Senha<input type="password" id="aPass" required minlength="6" autocomplete="current-password"></label><button class="btn" id="aBtn">Entrar</button></form>
+<form id="fA"><label>E-mail<input type="email" id="aEmail" required autocomplete="email"></label><label>Senha<span style="display:flex;gap:6px"><input type="password" id="aPass" required minlength="6" autocomplete="current-password"><button type="button" class="btn sec sm" id="aEye" aria-label="Mostrar senha" style="flex:none">Ver</button></span></label><button class="btn" id="aBtn">Entrar</button></form>
 <p class="empty" id="aMsg" role="status"></p><div class="grid2"><button type="button" class="btn sec sm" id="aToggle">Primeira vez? Criar conta</button><button type="button" class="btn sec sm" id="aForgot">Esqueci a senha</button></div></div></div>
 
 <section id="v-hoje">
@@ -315,6 +315,7 @@ $('fA').addEventListener('submit',async ev=>{ev.preventDefault();const email=$('
  if(r.error){$('aMsg').textContent=r.error.message.includes('Invalid login')?'E-mail ou senha incorretos.':r.error.message.includes('Email not confirmed')?'Confirme seu e-mail pelo link que enviamos e tente de novo.':'Erro: '+r.error.message;return}
  if(r.data.session)start(r.data.session.user);else $('aMsg').textContent='Conta criada. Abra seu e-mail, clique no link de confirmação e depois entre aqui.'});
 $('aForgot').onclick=async()=>{const email=$('aEmail').value.trim();if(!email){$('aMsg').textContent='Digite seu e-mail primeiro.';return}const{error}=await SB.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});$('aMsg').textContent=error?'Erro: '+error.message:'Enviamos um link para trocar a senha.'};
+$('aEye').onclick=()=>{const i=$('aPass'),v=i.type==='password';i.type=v?'text':'password';$('aEye').textContent=v?'Ocultar':'Ver'};
 $('logout').onclick=()=>SB.auth.signOut();
 render();
 
